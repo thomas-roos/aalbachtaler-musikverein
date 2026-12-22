@@ -63,10 +63,9 @@ To serve it at www.aalbachtaler-musikverein.de: Settings → Pages → Custom do
 
 ## Not 1:1
 
-- `FestschriftAMV2019.pdf` (113 MB) is over GitHub's 100 MB file limit and is still linked on the
-  old server (`external` in `tools/import_wordpress.json`). Move it (e.g. to a GitHub release asset)
-  before the WordPress server is switched off.
 - The footer links to "Impressum & Datenschutz" instead of "Stolz präsentiert von WordPress".
+- `FestschriftAMV2019.pdf` is a compressed copy (13 MB instead of 113 MB, which is over GitHub's
+  100 MB file limit); `keep` in `tools/import_wordpress.json` stops the importer from replacing it.
 - The privacy statement describes the WordPress hosting; review it for GitHub Pages.
 - Posts imported from WordPress only have the relative time the plugin showed ("2 Monate zuvor");
   the first run with a Facebook token replaces them with dated posts.
