@@ -2,5 +2,16 @@
   "facebook_page_id": "419666874785079",
   "wordpress_url": "https://www.aalbachtaler-musikverein.de/",
   "wordpress_time_format": null,
-  "timezone": "Europe/Berlin"
+  "timezone": "Europe/Berlin",
+  "albums": {
+    "enabled": true,
+    "skip_types": [
+      "profile",
+      "cover"
+    ],
+    "max_size": 1600,
+    "thumb_size": 360,
+    "quality": 82,
+    "menu_weight": 25
+  }
 }
