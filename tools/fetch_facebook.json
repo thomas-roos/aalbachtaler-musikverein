@@ -18,5 +18,5 @@
       "feed-extra/amv-dkms-flyer-2026.jpg"
     ]
   },
-  "_post_images": "Images for shared posts whose original Facebook does not hand out: post ID -> files under static/"
+  "_post_images": "Fallback images for posts for which Facebook hands out no picture at all (not even full_picture): post ID -> files under static/"
 }
