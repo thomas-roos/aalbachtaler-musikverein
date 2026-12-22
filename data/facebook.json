@@ -12,10 +12,15 @@
       "created_time": "2026-10-18T17:15:57+0000",
       "time_text": null,
       "message": "Wir sind auch am Start - Federführend Aalbachtal-Express \n(1-2Uhr Nachts)",
-      "description": "Dies passiert, wenn der Eigentümer den Beitrag nur mit einer kleinen Personengruppe teilt oder er geändert hat, wer ihn sehen kann. Es kann auch sein, dass der Content inzwischen gelöscht wurde.",
+      "description": "",
       "name_link": null,
-      "images": [],
-      "photo_count": 0,
+      "images": [
+        {
+          "src": "feed-extra/amv-dkms-flyer-2026.jpg",
+          "link": "https://www.facebook.com/1620585350109892/posts/1549693967199031"
+        }
+      ],
+      "photo_count": 1,
       "video": null,
       "likes": 0,
       "comments": 0,
@@ -129,5 +134,5 @@
       "shares": 1
     }
   ],
-  "updated": "2026-12-22T18:16:47Z"
+  "updated": "2026-12-22T21:25:48Z"
 }
