@@ -20,6 +20,8 @@
           "src": "feed/6eac068ee7836bde.jpg"
         }
       ],
+      "photo_count": 1,
+      "video": null,
       "likes": 0,
       "comments": 0,
       "shares": 0
@@ -45,6 +47,8 @@
           "src": "feed/4b656d3b494b7025.jpg"
         }
       ],
+      "photo_count": 2,
+      "video": null,
       "likes": 12,
       "comments": 0,
       "shares": 0
@@ -63,6 +67,8 @@
           "src": "feed/ffc17203d0492030.jpg"
         }
       ],
+      "photo_count": 1,
+      "video": null,
       "likes": 14,
       "comments": 0,
       "shares": 0
@@ -81,6 +87,8 @@
           "src": "feed/f45b15b47a47c54c.jpg"
         }
       ],
+      "photo_count": 1,
+      "video": null,
       "likes": 3,
       "comments": 0,
       "shares": 1
@@ -99,6 +107,8 @@
           "src": "feed/aec494df88f44b93.jpg"
         }
       ],
+      "photo_count": 1,
+      "video": null,
       "likes": 7,
       "comments": 0,
       "shares": 0
@@ -117,10 +127,12 @@
           "src": "feed/16662624a7d89b3e.jpg"
         }
       ],
+      "photo_count": 1,
+      "video": null,
       "likes": 9,
       "comments": 0,
       "shares": 1
     }
   ],
-  "updated": "2026-12-22T12:00:11Z"
+  "updated": "2026-12-22T12:16:53Z"
 }

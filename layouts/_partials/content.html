@@ -1,6 +1,1 @@
-{{- /* Page body with root-relative links ("/kontakt/", "/wp-content/...") made relative to baseURL,
-       so the site also works below a sub path such as https://<user>.github.io/<repo>/ */ -}}
-{{- $prefix := "" | relURL -}}
-{{- $s := replaceRE `(=["'])/([^/])` (printf "${1}%s${2}" $prefix) (string .Content) -}}
-{{- $s = replaceRE `(, )/(wp-content/)` (printf "${1}%s${2}" $prefix) $s -}}
-{{- $s | safeHTML -}}
+{{- partial "fix-urls.html" .Content -}}

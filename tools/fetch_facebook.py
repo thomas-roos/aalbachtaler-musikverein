@@ -3,7 +3,7 @@
 
 Writes data/facebook.json and downloads the post images to static/feed/
 (Facebook image URLs expire after a few days, so the site serves its own copies).
-Images no longer used by any post are deleted.
+Images no longer used by any post are deleted. Settings: tools/fetch_facebook.json.
 
 Modes
   (default)          Facebook Graph API. Needs a Page access token in FB_PAGE_TOKEN.
@@ -12,8 +12,7 @@ Modes
                      Without a token it changes nothing and exits 0, so the committed
                      feed stays online.
   --from-wordpress   Parse the feed that the WordPress plugin "Feed Them Social" renders on
-                     https://www.aalbachtaler-musikverein.de/ (used once to seed the repo;
-                     that HTML only has relative times such as "2 Monate zuvor").
+                     the old WordPress front page (used once to seed the repo).
 """
 import hashlib
 import html
@@ -25,12 +24,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "facebook.json")
 IMGDIR = os.path.join(ROOT, "static", "feed")
+with open(os.path.join(ROOT, "tools", "fetch_facebook.json"), encoding="utf-8") as f:
+    CFG = json.load(f)
 UA = {"User-Agent": "Mozilla/5.0 (site feed updater)"}
-WP_URL = "https://www.aalbachtaler-musikverein.de/"
 
 
 def http(url, binary=False):
@@ -46,9 +47,7 @@ def store_image(url, keep):
         return ""
     parts = urllib.parse.urlsplit(url)
     ext = os.path.splitext(parts.path)[1].lower()
-    if ext not in (".jpg", ".jpeg", ".png", ".gif", ".webp"):
-        ext = ".jpg"
-    if "dst-jpg" in parts.query or "dst-jpegr" in parts.query:
+    if ext not in (".jpg", ".jpeg", ".png", ".gif", ".webp") or "dst-jpg" in parts.query or "dst-jpegr" in parts.query:
         ext = ".jpg"
     name = hashlib.sha1((parts.netloc.split(".")[-2] + parts.path).encode()).hexdigest()[:16] + ext
     path = os.path.join(IMGDIR, name)
@@ -62,6 +61,10 @@ def store_image(url, keep):
     return "feed/" + name
 
 
+def video_embed(url):
+    return "https://www.facebook.com/plugins/video.php?href=" + urllib.parse.quote(url, safe="") + "&show_text=false"
+
+
 def html_to_text(fragment):
     fragment = re.sub(r"<br\s*/?>\s*", "\n", fragment)
     fragment = re.sub(r'<div class="fts-clear"></div>', "", fragment)
@@ -72,11 +75,11 @@ def html_to_text(fragment):
 # --------------------------------------------------------------------------- WordPress seed
 
 def from_wordpress(keep):
-    doc = http(WP_URL)
+    doc = http(CFG["wordpress_url"])
     feed = doc[doc.index("fts-jal-fb-group-display"):doc.index('<div id="fb-root">')]
-    chunks = re.split(r"<div class=['\"](?:fts-fb-photo-post-wrap )?fts-jal-single-fb-post['\"]\s*>", feed)[1:]
-    page = {}
-    posts = []
+    chunks = re.split(r"<div class=['\"](?:fts-fb-photo-post-wrap )?fts-jal-single-fb-post(?: fts-fb-video-post-wrap)?['\"]\s*>", feed)[1:]
+    tz = ZoneInfo(CFG.get("timezone", "Europe/Berlin"))
+    page, posts = {}, []
     for c in chunks:
         m = re.search(r'fts-jal-fb-user-thumb"><a href="([^"]+)"[^>]*><img[^>]*alt="([^"]*)" src="([^"]+)"', c)
         if m and not page:
@@ -86,28 +89,47 @@ def from_wordpress(keep):
         desc = re.search(r'<div class="fts-jal-fb-description">(.*?)</div>', c, re.S)
         name = re.search(r'<a href="([^"]+)"[^>]*class="fts-jal-fb-name">(.*?)</a>', c, re.S)
         images = []
-        for href, src in re.findall(r'<a href="([^"]+)"[^>]*class="fts-jal-fb-picture"><img[^>]*src="([^"]+)"', c):
+        for href, src in re.findall(r'<a href="([^"]+)"[^>]*class="fts-jal-fb-picture[^"]*"><img[^>]*src="([^"]+)"', c):
             images.append({"link": html.unescape(href), "src": store_image(html.unescape(src), keep)})
         for href, src in re.findall(r'<a href="([^"]+)"[^>]*style="background:url\(([^)]+)\);"', c):
             images.append({"link": html.unescape(href), "src": store_image(html.unescape(src), keep)})
-        see_more = re.search(r'<a href="([^"]+)"[^>]*class="fts-jal-fb-see-more"', c)
+        extra = re.search(r'<div class="fts-image-count"><span>\+</span>(\d+)</div>', c)
+        count = len(images) + (int(extra.group(1)) if extra else 0)
+        see_more = re.search(r'<a href="([^"]+)"[^>]*class="[^"]*fts-jal-fb-see-more"', c)
+        permalink = html.unescape(see_more.group(1)) if see_more else ""
+        video = None
+        vid = re.search(r'<img[^>]*class="fts-jal-fb-vid-image"[^>]*src="([^"]+)"', c)
+        if vid:
+            dims = re.search(r'data-width="(\d+)" data-height="(\d+)"', c)
+            video = {"image": store_image(html.unescape(vid.group(1)), keep), "embed": video_embed(permalink),
+                     "width": int(dims.group(1)) if dims else 0, "height": int(dims.group(2)) if dims else 0}
+        time_text = re.search(r'fts-jal-fb-post-time">([^<]*)<', c).group(1)
+        created = None
+        if CFG.get("wordpress_time_format"):
+            try:
+                created = datetime.strptime(time_text, CFG["wordpress_time_format"]).replace(tzinfo=tz) \
+                    .astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")
+            except ValueError:
+                pass
 
-        def count(cls):
+        def number(cls):
             m = re.search(r'<span class="fts-count-wrap ' + cls + r'">(?:<span[^>]*>)?<i[^>]*></i>(\d+)', c)
             return int(m.group(1)) if m else 0
 
         posts.append({
             "id": "",
-            "permalink": html.unescape(see_more.group(1)) if see_more else "",
-            "created_time": None,
-            "time_text": re.search(r'fts-jal-fb-post-time">([^<]*)<', c).group(1),
+            "permalink": permalink,
+            "created_time": created,
+            "time_text": None if created else time_text,
             "message": html_to_text(msg.group(1)) if msg else "",
             "description": html_to_text(desc.group(1)) if desc else "",
             "name_link": {"text": html_to_text(name.group(2)), "url": html.unescape(name.group(1))} if name else None,
             "images": images,
-            "likes": count("fts-likes-wrap"),
-            "comments": count("fts-comments-wrap"),
-            "shares": count("fts-shares-wrap"),
+            "photo_count": count,
+            "video": video,
+            "likes": number("fts-likes-wrap"),
+            "comments": number("fts-comments-wrap"),
+            "shares": number("fts-shares-wrap"),
         })
     return {"source": "wordpress", "page": page, "posts": posts}
 
@@ -116,7 +138,7 @@ def from_wordpress(keep):
 
 FIELDS = ("id,created_time,message,permalink_url,"
           "attachments{media_type,type,url,title,description,media,target,"
-          "subattachments.limit(4){media,url,target,type}},"
+          "subattachments.limit(100){media,url,target,type}},"
           "reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0),shares")
 
 
@@ -144,33 +166,41 @@ def from_graph(token, keep):
     posts = []
     for p in data.get("data", []):
         message = p.get("message", "")
-        att = (p.get("attachments") or {}).get("data") or [{}]
-        att = att[0]
-        images, description, name_link = [], "", None
+        permalink = p.get("permalink_url", "")
+        att = ((p.get("attachments") or {}).get("data") or [{}])[0]
+        images, description, name_link, video = [], "", None, None
         subs = (att.get("subattachments") or {}).get("data") or []
+        count = 0
         if subs:
-            for s in subs:
+            count = len(subs)
+            for s in subs[:4]:
                 src = (s.get("media") or {}).get("image", {}).get("src")
                 if src:
-                    images.append({"src": store_image(src, keep), "link": s.get("url") or p.get("permalink_url", "")})
-            name_link = {"text": f"Fotos von {page['name']}s Beitrag", "url": p.get("permalink_url", "")}
+                    images.append({"src": store_image(src, keep), "link": s.get("url") or permalink})
+            if count < 4:
+                name_link = {"text": f"Fotos von {page['name']}s Beitrag", "url": permalink}
         else:
-            src = (att.get("media") or {}).get("image", {}).get("src")
-            if src:
-                images.append({"src": store_image(src, keep), "link": att.get("url") or p.get("permalink_url", "")})
+            img = (att.get("media") or {}).get("image", {})
+            if att.get("media_type") == "video":
+                video = {"image": store_image(img.get("src"), keep), "embed": video_embed(att.get("url") or permalink),
+                         "width": img.get("width", 0), "height": img.get("height", 0)}
+            elif img.get("src"):
+                images.append({"src": store_image(img["src"], keep), "link": att.get("url") or permalink})
+                count = 1
             if att.get("type") == "share" and att.get("title"):
                 name_link = {"text": att["title"], "url": att.get("url", "")}
             description = att.get("description", "") if att.get("description") != message else ""
         posts.append({
             "id": p["id"],
-            "permalink": p.get("permalink_url", ""),
+            "permalink": permalink,
             "created_time": p.get("created_time"),
             "time_text": None,
             "message": message,
             "description": description,
             "name_link": name_link,
             "images": images,
-            "video": att.get("media_type") == "video",
+            "photo_count": count,
+            "video": video,
             "likes": (p.get("reactions") or {}).get("summary", {}).get("total_count", 0),
             "comments": (p.get("comments") or {}).get("summary", {}).get("total_count", 0),
             "shares": (p.get("shares") or {}).get("count", 0),

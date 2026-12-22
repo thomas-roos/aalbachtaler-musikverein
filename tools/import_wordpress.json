@@ -1,0 +1,9 @@
+{
+  "site": "https://www.aalbachtaler-musikverein.de",
+  "upload_aliases": ["(?:https?:)?//(?:www\\.)?aalbachtal-express\\.de/aalbachtaler-musikverein/wp-content/uploads/(?:sites/3/)?"],
+  "external": {
+    "/wp-content/uploads/2019/10/FestschriftAMV2019.pdf": "https://www.aalbachtaler-musikverein.de/wp-content/uploads/2019/10/FestschriftAMV2019.pdf"
+  },
+  "slug_overrides": {},
+  "drop_assets": []
+}
