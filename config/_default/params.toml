@@ -7,10 +7,11 @@ menuContainerClass = "menu-main-container"
 footerWidgets = ""
 
 [headerImage]
-  src = "wp-content/uploads/2019/08/cropped-Foto-Schwab-Remlingen-6_mLogoFHPhighRes.jpg"
-  width = 2000
-  height = 1200
-  srcset = "/wp-content/uploads/2019/08/cropped-Foto-Schwab-Remlingen-6_mLogoFHPhighRes.jpg 2000w, /wp-content/uploads/2019/08/cropped-Foto-Schwab-Remlingen-6_mLogoFHPhighRes-300x180.jpg 300w, /wp-content/uploads/2019/08/cropped-Foto-Schwab-Remlingen-6_mLogoFHPhighRes-1024x614.jpg 1024w, /wp-content/uploads/2019/08/cropped-Foto-Schwab-Remlingen-6_mLogoFHPhighRes-768x461.jpg 768w, /wp-content/uploads/2019/08/cropped-Foto-Schwab-Remlingen-6_mLogoFHPhighRes-1536x922.jpg 1536w"
+  # 2560/3200/2000 rendered from the full-size original (6134x3681) on the old server
+  src = "wp-content/uploads/2019/08/header-Foto-Schwab-Remlingen-6_mLogoFHPhighRes-2560x1536.jpg"
+  width = 2560
+  height = 1536
+  srcset = "/wp-content/uploads/2019/08/header-Foto-Schwab-Remlingen-6_mLogoFHPhighRes-3200x1920.jpg 3200w, /wp-content/uploads/2019/08/header-Foto-Schwab-Remlingen-6_mLogoFHPhighRes-2560x1536.jpg 2560w, /wp-content/uploads/2019/08/header-Foto-Schwab-Remlingen-6_mLogoFHPhighRes-2000x1200.jpg 2000w, /wp-content/uploads/2019/08/cropped-Foto-Schwab-Remlingen-6_mLogoFHPhighRes-1536x922.jpg 1536w, /wp-content/uploads/2019/08/cropped-Foto-Schwab-Remlingen-6_mLogoFHPhighRes-1024x614.jpg 1024w, /wp-content/uploads/2019/08/cropped-Foto-Schwab-Remlingen-6_mLogoFHPhighRes-768x461.jpg 768w, /wp-content/uploads/2019/08/cropped-Foto-Schwab-Remlingen-6_mLogoFHPhighRes-300x180.jpg 300w"
 
 [siteIcon]
   icon32 = "wp-content/uploads/2018/09/cropped-843898_419669901451443_324772508_o-1-150x150.jpg"
