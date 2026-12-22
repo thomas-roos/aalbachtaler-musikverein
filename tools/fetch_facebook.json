@@ -12,5 +12,11 @@
     "thumb_size": 360,
     "quality": 82,
     "menu_weight": 25
-  }
+  },
+  "post_images": {
+    "419666874785079_1549693967199031": [
+      "feed-extra/amv-dkms-flyer-2026.jpg"
+    ]
+  },
+  "_post_images": "Images for shared posts whose original Facebook does not hand out: post ID -> files under static/"
 }
