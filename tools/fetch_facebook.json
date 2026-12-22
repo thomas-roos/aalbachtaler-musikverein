@@ -5,9 +5,8 @@
   "timezone": "Europe/Berlin",
   "albums": {
     "enabled": true,
-    "skip_types": [
-      "profile",
-      "cover"
+    "types": [
+      "normal"
     ],
     "max_size": 1600,
     "thumb_size": 360,
