@@ -8,6 +8,7 @@ tools/fetch_facebook.json:
   types        Facebook album types to show, default ["normal"]: the albums created on the
                page; Facebook's own albums (profile, cover, wall = timeline photos, mobile
                uploads, app) are left out
+  from_year    only albums whose event year is this or later (older ones are removed)
   max_size     longest side of the large image; thumb_size: edge of the square thumbnails
   quality      WebP quality
 
@@ -172,6 +173,8 @@ def main():
         created = datetime.fromisoformat(al["created_time"].replace("+0000", "+00:00")).astimezone(TZ)
         name = (al.get("name") or "").strip() or "Fotos"
         date, date_text, year, title, key = event_date(name, created)
+        if CFG.get("from_year") and year < int(CFG["from_year"]):
+            continue
         old = known[al["id"]][0] if al["id"] in known else None
         used_slugs.discard(old)
         base = slugify(f"{key} {title}") or al["id"]
@@ -189,8 +192,8 @@ def main():
         out = STATIC / slug
         (out / "t").mkdir(parents=True, exist_ok=True)
         old_sizes = {i[0]: (i[1], i[2]) for i in known.get(al["id"], (None, {}))[1].get("images", [])}
-        images, added = [], 0
-        for ph in all_pages(f"{al['id']}/photos", token, fields="id,images,name", limit=100):
+        images, added, uploaded = [], 0, {}
+        for ph in all_pages(f"{al['id']}/photos", token, fields="id,images,name,created_time", limit=100):
             pid = ph["id"]
             large, thumb = out / f"{pid}.webp", out / "t" / f"{pid}.webp"
             if large.exists() and thumb.exists() and pid in old_sizes:
@@ -202,6 +205,8 @@ def main():
                 w, h = save_photo(best["source"], large, thumb)
                 added += 1
             images.append([pid, w, h])
+            uploaded[pid] = ph.get("created_time", "")
+        images.sort(key=lambda i: (uploaded.get(i[0], ""), int(i[0]) if i[0].isdigit() else 0))  # in upload order, oldest first
         keep = {i[0] for i in images}
         for p in list(out.glob("*.webp")):
             if p.stem not in keep:
