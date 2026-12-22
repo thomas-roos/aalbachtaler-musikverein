@@ -1,0 +1,123 @@
+# The deploy workflow overrides baseURL with the GitHub Pages URL.
+baseURL = "https://www.aalbachtaler-musikverein.de/"
+locale = "de-DE"
+title = "Aalbachtaler-Musikverein"
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+[params]
+  description = "the home of real music"
+  # Sections the front page shows below the News feed (Twenty Seventeen "front page panels").
+  frontPanels = ["/termine", "/kapellen-abteilungen", "/wir-stellen-uns-vor"]
+  # Header image, a path below static/
+  headerImage = "wp-content/uploads/2019/08/cropped-Foto-Schwab-Remlingen-6_mLogoFHPhighRes.jpg"
+  headerImageSizes = [[300, 180], [768, 461], [1024, 614], [1536, 922]]
+  siteIcon = "wp-content/uploads/2018/09/cropped-843898_419669901451443_324772508_o-1"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+# Top menu, as in WordPress (params.wpid keeps the WordPress menu item ids for the CSS/markup).
+[[menus.main]]
+  identifier = "news"
+  name = "News"
+  pageRef = "/"
+  weight = 10
+  [menus.main.params]
+    wpid = 453
+[[menus.main]]
+  identifier = "termine"
+  name = "Termine"
+  pageRef = "/termine"
+  weight = 20
+  [menus.main.params]
+    wpid = 488
+[[menus.main]]
+  identifier = "facebook"
+  name = "Facebook"
+  url = "https://www.facebook.com/AalbachtalerMusikverein/"
+  weight = 30
+  [menus.main.params]
+    wpid = 487
+    target = "_blank"
+[[menus.main]]
+  identifier = "wir-stellen-uns-vor"
+  name = "Wir stellen uns vor"
+  pageRef = "/wir-stellen-uns-vor"
+  weight = 40
+  [menus.main.params]
+    wpid = 492
+[[menus.main]]
+  identifier = "kapellen"
+  name = "Kapellen & Abteilungen"
+  pageRef = "/kapellen-abteilungen"
+  weight = 50
+  [menus.main.params]
+    wpid = 449
+[[menus.main]]
+  parent = "kapellen"
+  name = "Aalbachtal-Express"
+  pageRef = "/kapellen-abteilungen/aalbachtal-express"
+  weight = 1
+  [menus.main.params]
+    wpid = 450
+[[menus.main]]
+  parent = "kapellen"
+  name = "Die Aalbachtaler"
+  pageRef = "/kapellen-abteilungen/aalbachtaler"
+  weight = 2
+  [menus.main.params]
+    wpid = 451
+[[menus.main]]
+  parent = "kapellen"
+  name = "Aalbachtaler Dorfmusikanten"
+  pageRef = "/kapellen-abteilungen/aalbachtaler-dorfmusikanten"
+  weight = 3
+  [menus.main.params]
+    wpid = 452
+[[menus.main]]
+  parent = "kapellen"
+  name = "Aalbachtaler Franken"
+  pageRef = "/kapellen-abteilungen/aalbachtaler-franken"
+  weight = 4
+  [menus.main.params]
+    wpid = 455
+[[menus.main]]
+  parent = "kapellen"
+  name = "Aalbachtaler Jugendkapelle"
+  pageRef = "/kapellen-abteilungen/jugendkapelle"
+  weight = 5
+  [menus.main.params]
+    wpid = 458
+[[menus.main]]
+  parent = "kapellen"
+  name = "Aalbachtaler Schülerkapelle"
+  pageRef = "/kapellen-abteilungen/schuelerkapelle"
+  weight = 6
+  [menus.main.params]
+    wpid = 459
+[[menus.main]]
+  parent = "kapellen"
+  name = "Musikalische Früherziehung"
+  pageRef = "/kapellen-abteilungen/musikalische-frueherziehung"
+  weight = 7
+  [menus.main.params]
+    wpid = 448
+[[menus.main]]
+  parent = "kapellen"
+  name = "ARC (Aalbachtaler Rentner Club)"
+  pageRef = "/kapellen-abteilungen/arc"
+  weight = 8
+  [menus.main.params]
+    wpid = 454
+[[menus.main]]
+  identifier = "kontakt"
+  name = "Kontakt"
+  pageRef = "/kontakt"
+  weight = 60
+  [menus.main.params]
+    wpid = 447
+
+# The pages are WordPress HTML (content/**.html); newer Hugo versions refuse HTML content unless allowed.
+[security]
+  allowContent = ['! ^text/org$']

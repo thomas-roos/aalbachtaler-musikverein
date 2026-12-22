@@ -1,0 +1,126 @@
+{
+  "source": "wordpress",
+  "page": {
+    "link": "https://www.facebook.com/419666874785079",
+    "name": "Aalbachtaler Musikverein e.V.",
+    "picture": "feed/825a1de4dc70945c.jpg"
+  },
+  "posts": [
+    {
+      "id": "",
+      "permalink": "https://www.facebook.com/photo.php?fbid=1752600220198365&set=a.521888429936223&type=3",
+      "created_time": null,
+      "time_text": "2 Monate zuvor",
+      "message": "Wir sind auch am Start - Federführend Aalbachtal-Express \n(1-2Uhr Nachts)",
+      "description": "Andi, unser Vorstand hat die Diagnose \"Blutkrebs\" erhalten. Mit der Aktion \"24h Musik fürs Leben\", die wir mit der Hilfe der Rannunger Vereine, Lieferanten und der Gemeinde sowie Musikgruppen aus dem ganzen Umkreis auf die Beine stellen, wollen wir unseren Beitrag leisten, damit Andi wieder gesund wird. Es folgen in den kommenden Tagen noch weitere Infos zum Event. Bitte teilt die Veranstaltung und registriert euch selbst als Stammzellenspender vor Ort oder über den Link dkms.de/andi",
+      "name_link": null,
+      "images": [
+        {
+          "link": "https://www.facebook.com/photo.php?fbid=1752600220198365&set=a.521888429936223&type=3",
+          "src": "feed/6eac068ee7836bde.jpg"
+        }
+      ],
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "",
+      "permalink": "https://www.facebook.com/558173626351075/posts/1546701374164957",
+      "created_time": null,
+      "time_text": "2 Monate zuvor",
+      "message": "Wir sind stolz auf die Verlängerung unserer Junior-Award Auszeichnung.\nSie bestätigt wiederholt die Qualität unserer Jugendarbeit.\nVielen Dank hierfür an unsere Jugendleiter Annika und Lena die sich um die Verlängerung gekümmert haben.",
+      "description": "",
+      "name_link": {
+        "text": "Fotos von Aalbachtaler Musikverein e.V.s Beitrag",
+        "url": "https://www.facebook.com/558173626351075/posts/1546701374164957"
+      },
+      "images": [
+        {
+          "link": "https://www.facebook.com/558173626351075/posts/1546701374164957",
+          "src": "feed/9b803b98ebbef918.jpg"
+        },
+        {
+          "link": "https://www.facebook.com/photo.php?fbid=1546699744165120&set=a.558169929684778&type=3",
+          "src": "feed/4b656d3b494b7025.jpg"
+        }
+      ],
+      "likes": 12,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "",
+      "permalink": "https://www.facebook.com/photo.php?fbid=1510426614459100&set=a.558169933018111&type=3",
+      "created_time": null,
+      "time_text": "4 Monate zuvor",
+      "message": "",
+      "description": "",
+      "name_link": null,
+      "images": [
+        {
+          "link": "https://www.facebook.com/photo.php?fbid=1510426614459100&set=a.558169933018111&type=3",
+          "src": "feed/ffc17203d0492030.jpg"
+        }
+      ],
+      "likes": 14,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "",
+      "permalink": "https://www.facebook.com/photo.php?fbid=1417848383716924&set=a.558169933018111&type=3",
+      "created_time": null,
+      "time_text": "7 Monate zuvor",
+      "message": "",
+      "description": "",
+      "name_link": null,
+      "images": [
+        {
+          "link": "https://www.facebook.com/photo.php?fbid=1417848383716924&set=a.558169933018111&type=3",
+          "src": "feed/f45b15b47a47c54c.jpg"
+        }
+      ],
+      "likes": 3,
+      "comments": 0,
+      "shares": 1
+    },
+    {
+      "id": "",
+      "permalink": "https://www.facebook.com/photo.php?fbid=1354669173368179&set=a.558169933018111&type=3",
+      "created_time": null,
+      "time_text": "9 Monate zuvor",
+      "message": "Faschingszug Uettingen 2026\n\nFoto KFC: https://www.facebook.com/share/p/17o6GtiSYS/",
+      "description": "",
+      "name_link": null,
+      "images": [
+        {
+          "link": "https://www.facebook.com/photo.php?fbid=1354669173368179&set=a.558169933018111&type=3",
+          "src": "feed/aec494df88f44b93.jpg"
+        }
+      ],
+      "likes": 7,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "",
+      "permalink": "https://www.facebook.com/photo.php?fbid=1304945175007246&set=a.558169929684778&type=3",
+      "created_time": null,
+      "time_text": "11 Monate zuvor",
+      "message": "Wir wünschen dem MGV Uettingen alles Gute zum Jahrtag! Traditionell unser erster Auftritt des Jahres!\n\nDanke an Monika Conrad für das Foto!",
+      "description": "",
+      "name_link": null,
+      "images": [
+        {
+          "link": "https://www.facebook.com/photo.php?fbid=1304945175007246&set=a.558169929684778&type=3",
+          "src": "feed/16662624a7d89b3e.jpg"
+        }
+      ],
+      "likes": 9,
+      "comments": 0,
+      "shares": 1
+    }
+  ],
+  "updated": "2026-12-22T12:00:11Z"
+}

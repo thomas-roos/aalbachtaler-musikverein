@@ -1,0 +1,5 @@
+{{- /* Plain post text -> HTML: escape, link URLs, keep line breaks (as Feed Them Social does). */ -}}
+{{- $t := htmlEscape . -}}
+{{- $t = replaceRE `(https?://[^\s<]+)` `<a href="$1" target="_blank" rel="noreferrer">$1</a>` $t -}}
+{{- $t = replaceRE `\r?\n` "<br />\n" $t -}}
+{{- $t | safeHTML -}}
