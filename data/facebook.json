@@ -7,6 +7,26 @@
   },
   "posts": [
     {
+      "id": "419666874785079_1624765423025218",
+      "permalink": "https://www.facebook.com/1620585350109892/posts/1624765423025218",
+      "created_time": "2026-12-26T15:02:54+0000",
+      "time_text": null,
+      "message": "",
+      "description": "",
+      "name_link": null,
+      "images": [
+        {
+          "src": "feed/00284ff63df0ab35.jpg",
+          "link": "https://www.facebook.com/photo.php?fbid=1624765363025224&set=a.558169933018111&type=3"
+        }
+      ],
+      "photo_count": 1,
+      "video": null,
+      "likes": 4,
+      "comments": 0,
+      "shares": 0
+    },
+    {
       "id": "419666874785079_1549693967199031",
       "permalink": "https://www.facebook.com/1620585350109892/posts/1549693967199031",
       "created_time": "2026-10-18T17:15:57+0000",
@@ -112,27 +132,7 @@
       "likes": 7,
       "comments": 0,
       "shares": 0
-    },
-    {
-      "id": "419666874785079_1304945335007230",
-      "permalink": "https://www.facebook.com/1620585350109892/posts/1304945335007230",
-      "created_time": "2026-01-07T15:40:05+0000",
-      "time_text": null,
-      "message": "Wir wünschen dem MGV Uettingen alles Gute zum Jahrtag! Traditionell unser erster Auftritt des Jahres!\n\nDanke an Monika Conrad für das Foto!",
-      "description": "",
-      "name_link": null,
-      "images": [
-        {
-          "src": "feed/16662624a7d89b3e.jpg",
-          "link": "https://www.facebook.com/photo.php?fbid=1304945175007246&set=a.558169929684778&type=3"
-        }
-      ],
-      "photo_count": 1,
-      "video": null,
-      "likes": 9,
-      "comments": 0,
-      "shares": 1
     }
   ],
-  "updated": "2026-12-24T11:32:42Z"
+  "updated": "2026-12-26T18:14:04Z"
 }
